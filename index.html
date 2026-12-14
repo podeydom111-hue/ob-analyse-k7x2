@@ -99,11 +99,11 @@ select.sm{width:100%}
 #wed,#aed{left:50%;right:auto;top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-height:calc(100dvh - 120px);overflow:auto;width:min(calc(100vw - 48px),360px);box-sizing:border-box;background:var(--card);border-radius:18px;z-index:30;box-shadow:0 18px 50px rgba(0,0,0,.65)}
 #wed input,#aed input,#wed select{background:var(--panel)}
 #main{padding:8px;gap:8px}
-.nv[data-p="chart"]{margin:-9px -13px -21px}
-.nv[data-p="chart"] #main{height:calc(100dvh - 6px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border-radius:18px}
-.nv[data-p="side"]{margin:-9px -13px -21px}
-.nv[data-p="side"] #side{height:calc(100dvh - 6px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border-radius:18px;padding:14px}
-.home{margin:-9px -13px -21px;min-height:calc(100dvh - 6px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.nv[data-p="chart"]{margin:-8px -10px -20px}
+.nv[data-p="chart"] #main{height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border-radius:18px}
+.nv[data-p="side"]{margin:-8px -10px -20px}
+.nv[data-p="side"] #side{height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border-radius:18px;padding:14px}
+.home{margin:-8px -10px -20px;min-height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 .home .pn{border-radius:18px;padding:16px}
 .home .pn{justify-content:flex-start;gap:6px}
 .home .pn>.clock{display:none}.home .pn>.date{margin-top:auto;margin-bottom:8px}
@@ -346,7 +346,7 @@ input::selection{background:rgba(255,255,255,.25)}
     <span class="note" id="wmsg"></span><div id="wrows"></div>
   </div>
   <button class="go" id="go" type="button">Navegar &rarr;</button>
-  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 29</span></div>
+  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 30</span></div>
 </div>
 <section class="pn" id="alv"><div class="seg" id="seg"><button type="button" data-t="al">Alarme</button><button type="button" class="on" data-t="pf">Portfólio</button></div><div id="tal" class="tab" hidden><div class="pfs" id="alsum"></div><div class="pfl" id="all"></div></div><div id="tpf" class="tab"><div class="pfv" id="dpv">$ 0,00</div><div class="pfs" id="dps"></div><div class="pfl" id="dpl"></div></div></section>
 </div>
@@ -397,7 +397,7 @@ function sample(coin,tf){var r=seed(coin+tf),p=(byKey[coin]||{b:10}).b,v=0.012,o
  for(var i=0;i<120;i++){var o=p,c=o*(1+(r()-0.5)*v*2),h=Math.max(o,c)*(1+r()*v*0.5),l=Math.min(o,c)*(1-r()*v*0.5);out.push({t:t+i*tf,o:o,h:h,l:l,c:c});p=c}return out}
 CAT.forEach(function(a){var k=sample(a.k,3600);a.p=k[k.length-1].c;a.d=(a.p/k[k.length-25].c-1)*100;a.sp=k.slice(-24).map(function(x){return x.c})});
 function status(){if(!vH.hidden)wallet();
- $("nt").textContent="versão 29"}
+ $("nt").textContent="versão 30"}
 function spark(c){var NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("width","56");s.setAttribute("height","22");s.setAttribute("class","spk");var v=c.sp||[];if(v.length>1){var lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),r=hi-lo||1,pts=v.map(function(y,i){return (i/(v.length-1)*54+1).toFixed(1)+","+(20-(y-lo)/r*18).toFixed(1)}).join(" "),pl=document.createElementNS(NS,"polyline");pl.setAttribute("points",pts);pl.setAttribute("fill","none");pl.setAttribute("stroke-width","1.4");pl.setAttribute("stroke",v[v.length-1]>=v[0]?"#cdbb8c":css("--down"));s.appendChild(pl)}return s}
 
 var dj=false,rdOn=false;
