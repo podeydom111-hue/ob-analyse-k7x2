@@ -1,4 +1,5 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1c1c1c"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Analyse"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>*{box-sizing:border-box}html,body{margin:0;background:#1c1c1c}[hidden]{display:none!important}</style></head><body><title>Orphan Block Analyse</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1c1c1c"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Analyse"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>*{box-sizing:border-box}html,body{margin:0;background:#1c1c1c}[hidden]{display:none!important}</style></head><body><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Orphan Block Analyse</title>
 <meta name="claude:search" content="Prévia para celular de um app de análise de mercado cripto. Lista de ativos de várias corretoras, favoritos, gráfico de velas com ferramentas de desenho como linha, fibonacci, long e short, e uma carteira digitada pelo usuário. Tema cinza escuro com detalhes dourados. Usa dados de exemplo.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -290,13 +291,35 @@ input::selection{background:rgba(255,255,255,.25)}
 #wcur{display:flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 16px;border:1px solid #1c1c1c;background:#101010;border-radius:999px;font-size:15px;color:#fff}
 #wcn{font-weight:500}
 #wcp{font-weight:600;font-variant-numeric:tabular-nums}
+/* janela lateral estilo drawer: a tela principal encolhe e vai pro lado, o painel fica parado atras */
+.home .hpg>#hp1{position:relative;z-index:2;transform-origin:100% 50%;will-change:transform}
+.home .hpg>#alv{position:relative;z-index:1;transform-origin:0 50%;will-change:transform,opacity}
+.home .hpg>#hp1::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 24px 70px rgba(0,0,0,.7);opacity:var(--sh,0);pointer-events:none;z-index:-1}
+.home .hpg>#hp1::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--dm,0);pointer-events:none;z-index:9}
+#hpg{overscroll-behavior-x:contain;overscroll-behavior-y:none}
+.home .hpg>#hp1,.home .hpg>#alv{backface-visibility:hidden;transform:translate3d(0,0,0)}
+.home .hpg{position:relative}
+
+@supports (animation-timeline:scroll()) and (container-type:inline-size){
+.home .hpg{scroll-timeline:--hp x;container-type:inline-size}
+@keyframes hA{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,0,0) scale(.895)}100%{transform:translate3d(0,0,0) scale(.86)}}
+@keyframes hD{0%{opacity:0}50%{opacity:.413}100%{opacity:.55}}
+@keyframes hS{0%{opacity:0}50%{opacity:.75}100%{opacity:1}}
+@keyframes hB{0%{transform:translate3d(96px,0,0);opacity:.3}50%{transform:translate3d(24px,0,0);opacity:.825}100%{transform:translate3d(0,0,0);opacity:1}}
+.home .hpg>#hp1{border-radius:40px;animation:hA 1s linear both;animation-timeline:--hp;animation-range:0px calc(100cqw - 56px)}
+.home .hpg>#hp1::after{animation:hD 1s linear both;animation-timeline:--hp;animation-range:0px calc(100cqw - 56px);opacity:0;will-change:opacity}
+.home .hpg>#hp1::before{animation:hS 1s linear both;animation-timeline:--hp;animation-range:0px calc(100cqw - 56px);opacity:0;will-change:opacity}
+.home .hpg>#alv{animation:hB 1s linear both;animation-timeline:--hp;animation-range:0px calc(100cqw - 56px)}
+}
+.home .hpg>.snp{position:absolute;top:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+.home .hpg>.pn,.home .hpg>#alv{scroll-snap-align:none!important}
 </style>
 <div id="splash"><div id="sg"><svg id="slogo" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><rect x="2.5" y="2.5" width="75" height="75" rx="17" fill="#2e2e2e" stroke="#c8c8c8" stroke-width="1.5"/><g><path d="M23.4 31v21M23.4 31" stroke="#a8a8a8" stroke-width="1.5"/><rect x="19" y="39" width="8.75" height="18.75" rx="1.3" fill="#a8a8a8"/><line x1="23.4" y1="31" x2="23.4" y2="65" stroke="#a8a8a8" stroke-width="1.5"/><line x1="40" y1="20" x2="40" y2="66" stroke="#ffd966" stroke-width="1.5"/><rect x="35.6" y="28" width="8.75" height="23.4" rx="1.3" fill="#ffd966"/><line x1="56.6" y1="28" x2="56.6" y2="70" stroke="#a8a8a8" stroke-width="1.5"/><rect x="52.2" y="36" width="8.75" height="26.5" rx="1.3" fill="#a8a8a8"/></g></svg><div id="wc2"><span id="wt2">Orphan Block Analyse</span></div></div></div>
 <div class="wrap view" id="vSetup" hidden>
   <div class="stp" id="sA"><div class="who">Bem-vindo</div><p class="note">Como você quer ser chamado?</p><input id="nameIn2" placeholder="Seu nome" maxlength="24" autocomplete="off"><button class="go" id="sAok" type="button">Continuar &rarr;</button></div>
   <div class="stp" id="sB" hidden><div class="who" id="sBt">Quer colocar uma foto?</div><button class="av" id="av2" type="button" aria-label="Escolher foto" style="width:140px;height:140px;align-self:center"><span id="ini2">+</span></button><input id="file2" type="file" accept="image/*" hidden><p class="note">Ela fica só neste aparelho.</p><button class="go" id="sBok" type="button">Pular</button></div>
 </div>
-<div class="wrap view home" id="vHome" hidden><div class="hpg" id="hpg"><div class="pn" id="hp1">
+<div class="wrap view home" id="vHome" hidden><div class="hpg" id="hpg"><i class="snp" id="sn0" style="left:0"></i><i class="snp" id="sn1"></i><div class="pn" id="hp1">
   <button class="av" id="av" type="button" aria-label="Trocar foto"><span id="ini">?</span></button>
   <input id="file" type="file" accept="image/*" hidden>
   <div><div class="hi" id="hi">Bom dia,</div><div class="who" id="who"></div></div>
@@ -323,7 +346,7 @@ input::selection{background:rgba(255,255,255,.25)}
     <span class="note" id="wmsg"></span><div id="wrows"></div>
   </div>
   <button class="go" id="go" type="button">Navegar &rarr;</button>
-  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 26</span></div>
+  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 27</span></div>
 </div>
 <section class="pn" id="alv"><div class="seg" id="seg"><button type="button" data-t="al">Alarme</button><button type="button" class="on" data-t="pf">Portfólio</button></div><div id="tal" class="tab" hidden><div class="pfs" id="alsum"></div><div class="pfl" id="all"></div></div><div id="tpf" class="tab"><div class="pfv" id="dpv">$ 0,00</div><div class="pfs" id="dps"></div><div class="pfl" id="dpl"></div></div></section>
 </div>
@@ -374,7 +397,7 @@ function sample(coin,tf){var r=seed(coin+tf),p=(byKey[coin]||{b:10}).b,v=0.012,o
  for(var i=0;i<120;i++){var o=p,c=o*(1+(r()-0.5)*v*2),h=Math.max(o,c)*(1+r()*v*0.5),l=Math.min(o,c)*(1-r()*v*0.5);out.push({t:t+i*tf,o:o,h:h,l:l,c:c});p=c}return out}
 CAT.forEach(function(a){var k=sample(a.k,3600);a.p=k[k.length-1].c;a.d=(a.p/k[k.length-25].c-1)*100;a.sp=k.slice(-24).map(function(x){return x.c})});
 function status(){if(!vH.hidden)wallet();
- $("nt").textContent="versão 26"}
+ $("nt").textContent="versão 27"}
 function spark(c){var NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("width","56");s.setAttribute("height","22");s.setAttribute("class","spk");var v=c.sp||[];if(v.length>1){var lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),r=hi-lo||1,pts=v.map(function(y,i){return (i/(v.length-1)*54+1).toFixed(1)+","+(20-(y-lo)/r*18).toFixed(1)}).join(" "),pl=document.createElementNS(NS,"polyline");pl.setAttribute("points",pts);pl.setAttribute("fill","none");pl.setAttribute("stroke-width","1.4");pl.setAttribute("stroke",v[v.length-1]>=v[0]?"#cdbb8c":css("--down"));s.appendChild(pl)}return s}
 
 var dj=false,rdOn=false;
@@ -649,9 +672,18 @@ function seq(){var w=$("wt2").scrollWidth+2;
  T.push(setTimeout(function(){$("slogo").classList.add("on")},60));
  T.push(setTimeout(function(){$("wc2").style.width=w+"px"},60+450+450));
  T.push(setTimeout(enter,60+450+450+650+600))}
-$("hp1").addEventListener("click",function(e){if(hpage()===1){e.stopPropagation();e.preventDefault();$("hpg").scrollTo({left:0,behavior:"smooth"})}},true);
+$("hpg").addEventListener("click",function(e){var g=$("hpg"),b=$("alv"),m=b.offsetLeft+b.offsetWidth-g.clientWidth;if(g.scrollLeft>m*.5&&!b.contains(e.target)){e.stopPropagation();e.preventDefault();g.scrollTo({left:0,behavior:"smooth"})}},true);
 $("hpg").addEventListener("scroll",function(){var i=hpage();if(i===1&&!$("hpg").classList.contains("p2"))dset("pf");$("hpg").classList.toggle("p2",i===1);var d=$("hd2")?0:document.querySelectorAll(".hd2 i");for(var n=0;n<d.length;n++)d[n].className=n===i?"on":""});
 alv();
+var hfq=0,HSDA=false;try{HSDA=CSS.supports("animation-timeline:scroll()")&&CSS.supports("container-type:inline-size")}catch(e){}
+
+function hfx(){hfq=0;var g=$("hpg"),a=$("hp1"),b=$("alv"),m=b.offsetLeft+b.offsetWidth-g.clientWidth;if(m<=0){return}
+ var sn=$("sn1");if(sn&&sn.getAttribute("data-m")!==String(m)){sn.setAttribute("data-m",m);sn.style.left=m+"px"}if(HSDA)return;var sL=Math.max(0,Math.min(m,g.scrollLeft)),p=sL/m,e=1-(1-p)*(1-p);
+ a.style.transform="translate3d(0,0,0) scale("+(1-.14*e).toFixed(4)+")";a.style.setProperty("--dm",(.55*e).toFixed(3));a.style.setProperty("--sh",e.toFixed(3));a.style.borderRadius=(28+18*e).toFixed(1)+"px";
+ b.style.transform="translate3d("+((1-e)*96).toFixed(1)+"px,0,0)";b.style.opacity=(.3+.7*e).toFixed(3)}
+function hfr(){if(!hfq){hfq=1;requestAnimationFrame(hfx)}}
+$("hpg").addEventListener("scroll",hfr,{passive:true});window.addEventListener("resize",hfr);try{var hro=new ResizeObserver(hfr);hro.observe($("hpg"));hro.observe($("alv"))}catch(e){}
+hfx();setTimeout(hfx,700);
 seq();
 tfs();
 refresh();
@@ -663,11 +695,13 @@ function hdepth(){var d=0;if(vC.hidden&&!vH.hidden&&hpage()===1)d=1;if(!vC.hidde
 function closeTop(){if(!$("wed").hidden||!$("aed").hidden||!$("ped").hidden){$("wed").hidden=$("aed").hidden=$("ped").hidden=true;return}
  if(!vC.hidden){if($("main").classList.contains("fs")){fs(false);return}if($("nv").getAttribute("data-p")==="chart"){setPane("side");return}show("home");return}
  if(!vH.hidden&&hpage()===1){$("hpg").scrollLeft=0}}
-function hsync(){var d=hdepth();
+var hlast=0;$("hpg").addEventListener("scroll",function(){hlast=Date.now()},{passive:true});
+function hsync(){if(Date.now()-hlast<260)return;var d=hdepth();
  if(d>hd){try{for(var i=hd;i<d;i++)history.pushState({o:i+1},"")}catch(e){}hd=d}
  else if(d<hd){var n=hd-d;hd=d;hq=true;try{history.go(-n)}catch(e){hq=false}}}
 window.addEventListener("popstate",function(){if(hq){hq=false;return}if(hd>0){hd--;closeTop();setTimeout(hsync,0)}});
 setInterval(hsync,150);
 })();
 </script>
-<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script></body></html>
+
+</body></html><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script></body></html>
