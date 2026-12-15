@@ -414,6 +414,17 @@ body{background:#2c2c2c}
 .ix .vz #asp,.ix .vz #fgp{opacity:0}.ix .old{opacity:.5}
 @media (max-height:730px){#fg{width:112px}#fgv{font-size:25px}#fgl{font-size:9.5px;margin-top:2px}#fg .md{bottom:9px}.ix{gap:9px}.home .pn>.wal{height:200px}#hp1 .av{width:60px!important;height:60px!important}}
 @media (max-height:660px){#fg .tt,#as .l2{display:none}#fg{width:96px}#fgv{font-size:22px}#fgl{font-size:8.5px}.home .pn>.wal{height:176px}#hp1 .av{width:52px!important;height:52px!important}}
+/* v68: pulso do mercado, no vazio a direita do medidor */
+.ix .l0{position:relative;display:flex}
+#pu{position:absolute;right:0;top:0;bottom:0;width:min(150px,calc(100% - 152px));text-align:right;-webkit-tap-highlight-color:transparent}
+#pu .tt{font-size:13px;color:var(--mut);white-space:nowrap;position:absolute;right:0;top:0}
+#pu .md{position:absolute;right:0;bottom:11px}
+#puv{font-size:31px;font-weight:600;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+#pu small{font-size:12px;font-weight:500;color:#8a8a8a;margin-left:5px}
+#pul{display:block;font-size:11px;color:var(--mut);margin-top:4px}
+#pu #puc{position:absolute;left:0;width:100%;bottom:64px;height:40px;margin:0;border:0;border-radius:0;background:none}
+@media (max-height:730px){#puv{font-size:25px}#pul{font-size:9.5px;margin-top:2px}#pu .md{bottom:9px}#pu #puc{bottom:50px;height:34px}}
+@media (max-height:660px){#pu .tt{display:none}#puv{font-size:22px}#pul{font-size:8.5px}#pu #puc{bottom:45px;height:27px}}
 </style>
 <div id="splash"><div id="sg"><svg id="slogo" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><rect x="2.5" y="2.5" width="75" height="75" rx="17" fill="#2e2e2e" stroke="#c8c8c8" stroke-width="1.5"/><g><path d="M23.4 31v21M23.4 31" stroke="#a8a8a8" stroke-width="1.5"/><rect x="19" y="39" width="8.75" height="18.75" rx="1.3" fill="#a8a8a8"/><line x1="23.4" y1="31" x2="23.4" y2="65" stroke="#a8a8a8" stroke-width="1.5"/><line x1="40" y1="20" x2="40" y2="66" stroke="#ffd966" stroke-width="1.5"/><rect x="35.6" y="28" width="8.75" height="23.4" rx="1.3" fill="#ffd966"/><line x1="56.6" y1="28" x2="56.6" y2="70" stroke="#a8a8a8" stroke-width="1.5"/><rect x="52.2" y="36" width="8.75" height="26.5" rx="1.3" fill="#a8a8a8"/></g></svg><div id="wc2"><span id="wt2">Orphan Block Analyse</span></div></div></div>
 <div class="wrap view" id="vSetup" hidden>
@@ -426,7 +437,7 @@ body{background:#2c2c2c}
   <div><div class="hi" id="hi">Bom dia,</div><div class="who" id="who"></div></div>
   <div id="ask" class="sheet" hidden><span class="note">Como você quer ser chamado?</span><div class="row"><input id="nameIn" placeholder="Seu nome" maxlength="24"><button class="sm" id="nameOk" type="button">Salvar</button></div></div>
   <div class="clock" id="clk">--:--</div>
-  <div class="ix"><div id="fg" class="vz"><div class="tt">Medo e Ganância</div><svg viewBox="4 4 152 118" fill="none" stroke-width="8" role="img" aria-label="Índice de Medo e Ganância"><path d="M21.11 114.00A68 68 0 0 1 14.58 61.44" stroke="#e0504f"/><path d="M16.17 56.56A68 68 0 0 1 50.02 18.97" stroke="#b0604f"/><path d="M54.70 16.88A68 68 0 0 1 105.30 16.88" stroke="#86796a"/><path d="M109.98 18.97A68 68 0 0 1 143.83 56.56" stroke="#b8a679"/><path d="M145.42 61.44A68 68 0 0 1 138.89 114.00" stroke="#ffd966"/><circle cx="21.11" cy="114.00" r="4" fill="#e0504f" stroke="none"/><circle cx="138.89" cy="114.00" r="4" fill="#ffd966" stroke="none"/><g id="fgp"><circle cx="12" cy="80" r="8" fill="#000" stroke="#fff" stroke-width="3"/></g></svg><div class="md"><b id="fgv">--</b><span id="fgl">carregando</span></div></div>
+  <div class="ix"><div class="l0"><div id="fg" class="vz"><div class="tt">Medo e Ganância</div><svg viewBox="4 4 152 118" fill="none" stroke-width="8" role="img" aria-label="Índice de Medo e Ganância"><path d="M21.11 114.00A68 68 0 0 1 14.58 61.44" stroke="#e0504f"/><path d="M16.17 56.56A68 68 0 0 1 50.02 18.97" stroke="#b0604f"/><path d="M54.70 16.88A68 68 0 0 1 105.30 16.88" stroke="#86796a"/><path d="M109.98 18.97A68 68 0 0 1 143.83 56.56" stroke="#b8a679"/><path d="M145.42 61.44A68 68 0 0 1 138.89 114.00" stroke="#ffd966"/><circle cx="21.11" cy="114.00" r="4" fill="#e0504f" stroke="none"/><circle cx="138.89" cy="114.00" r="4" fill="#ffd966" stroke="none"/><g id="fgp"><circle cx="12" cy="80" r="8" fill="#000" stroke="#fff" stroke-width="3"/></g></svg><div class="md"><b id="fgv">--</b><span id="fgl">carregando</span></div></div><div id="pu" role="img" aria-label="Pulso do mercado"><div class="tt">Pulso do mercado</div><canvas id="puc" aria-hidden="true"></canvas><div class="md"><b id="puv">--</b><small>bpm</small><span id="pul">medindo</span></div></div></div>
   <div id="as" class="vz"><div class="l1"><span>Índice Altcoin Season</span><span><b id="asv">--</b>/100</span></div><div class="br"><i style="background:#ffd966"></i><i style="background:#a8966a"></i><i style="background:#858585"></i><i style="background:#e6e6e6"></i><u id="asp"></u></div><div class="l2"><span>Bitcoin</span><span id="ixt"></span><span>Altcoin</span></div></div></div>
   <div class="wal" id="wal">
     <canvas id="water" aria-hidden="true"></canvas>
@@ -449,7 +460,7 @@ body{background:#2c2c2c}
     <div id="wrows"></div>
   </div>
   <button class="go" id="go" type="button">Navegar &rarr;</button>
-  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 67</span></div>
+  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 68</span></div>
 </div>
 <section class="pn" id="alv"><div class="seg" id="seg"><button type="button" data-t="al">Alarme</button><button type="button" class="on" data-t="pf">Portfólio</button></div><div id="tal" class="tab" hidden><div class="pfs" id="alsum"></div><div class="pfl" id="all"></div></div><div id="tpf" class="tab"><div class="pfv" id="dpv">$ 0,00</div><div class="pfs" id="dps"></div><div class="pfl" id="dpl"></div></div></section>
 </div>
@@ -510,7 +521,7 @@ function mhGet(c){var h=MH[c.k];if(h&&h[2]&&h[2].length){c.ht=h[0];c.lu=h[1];c.s
  (MK.s||[]).forEach(function(x){var c=byKey[x[0]];if(c&&x[1]>0){c.p=x[1];c.d=x[2];c.t=x[3];c.ok=true}});STK.forEach(function(c){mhGet(c)});
  BASE.forEach(function(b){var k="cmc:"+b[0];if(!byKey[k]&&(EXTRA.indexOf(b[0])>=0||S.favs.indexOf(k)>=0))CAT.push(mkCoin(b[0],b[1],b[2],b[3]))})})();
 function status(){if(!vH.hidden)wallet();
- $("nt").textContent="versão 67"}
+ $("nt").textContent="versão 68"}
 /* v63: grafico das ultimas 2 horas, so com precos reais. c.sp = [[minuto, preco], ...]; minuto sem negocio repete o ultimo preco. */
 function ser(c){var p=c.sp;if(!p||p.length<2||!c.ok)return [];var T=Math.floor((c.t||c.lu||Date.now())/60000),a=Math.max(T-120,p[0][0]);if(T-a<2)return [];
  var o=[],i=0,v=p[0][1],n=Math.min(60,T-a);for(var k=0;k<=n;k++){var m=a+(T-a)*k/n;while(i<p.length&&p[i][0]<=m){v=p[i][1];i++}o.push(v)}o[o.length-1]=c.p;return o}
@@ -850,6 +861,28 @@ function water(ts){requestAnimationFrame(water);if(vH.hidden||ts-wlast<45)return
  function wv(l,a,len,sp,col){g.beginPath();g.moveTo(0,h);for(var x=0;x<=w+4;x+=4)g.lineTo(x,h*l+a*Math.sin(x/len+wph*sp));g.lineTo(w,h);g.closePath();g.fillStyle=col;g.fill()}
  wv(.68,4,34,1,"rgba(255,255,255,0.07)");wv(.75,3.5,26,-.8,"rgba(255,255,255,0.08)");wv(.83,3,40,.6,"rgba(255,255,255,0.09)")}
 requestAnimationFrame(water);
+/* v68: pulso do mercado. Compara quanto o Bitcoin mexeu na ultima hora (velas de 5 min, as mais novas pesam mais) com a media dos ultimos 3 dias e meio.
+   Bem parado = 40 bpm (1 batida a cada 1,5 s); normal = 65; o dobro do normal = 110; 3,5 vezes ou mais = 160. */
+var PB=ls("oba-pb")||{},PU={bpm:0,to:0,ph:0,x:0,ts:0,w:0,y:[],a:[],on:0,tx:0},puT=0;
+function puMap(r){var P=[[.4,40],[1,65],[2,110],[3.5,160]];if(!(r>P[0][0]))return 40;for(var i=1;i<P.length;i++)if(r<=P[i][0])return P[i-1][1]+(P[i][1]-P[i-1][1])*(r-P[i-1][0])/(P[i][0]-P[i-1][0]);return 160}
+function puNom(b){return b<52?"calmo":b<85?"normal":b<125?"agitado":"acelerado"}
+function puAmp(x){var h=Number(x[2]),l=Number(x[3]);if(!(h>0&&l>0&&h>=l))throw 0;return (h-l)/l}
+function puGet(n){return ixGet("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&limit="+n).catch(function(){return ixGet("https://api.mexc.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit="+Math.min(n,500))}).then(function(j){if(!Array.isArray(j)||j.length<13)throw 0;return j})}
+function puCalc(j,base){var v=j.map(puAmp),n=v.length-1,s=0,w=0,k=1;for(var i=n-1;i>=n-12;i--){s+=v[i]*k;w+=k;k*=.9}var m=s/w;if(v[n]>m)m=(s+v[n]*1.1)/(w+1.1);return puMap(m/base)}
+function puLoad(){var n=Date.now();if(document.hidden||vH.hidden||n-puT<55000)return;puT=n;
+ var nb=!PB.b||n-PB.t>216e5;puGet(nb?1000:14).then(function(j){if(Date.now()-Number(j[j.length-1][0])>9e5)throw 0;if(nb){var s=0;j.forEach(function(x){s+=puAmp(x)});if(!(s>0))throw 0;PB={b:s/j.length,t:n};ls("oba-pb",PB)}PU.to=puCalc(j,PB.b);PU.on=Date.now()}).catch(function(){puT=n-40000;if(Date.now()-PU.on>6e5)PU.to=0})}
+function puOnda(t){function g(c,w,a){return a*Math.exp(-(t-c)*(t-c)/(2*w*w))}return g(.14,.03,.12)+g(.268,.011,-.14)+g(.305,.015,1)+g(.348,.012,-.3)+g(.52,.045,.2)}
+function puls(ts){requestAnimationFrame(puls);if(vH.hidden||ts-PU.ts<30)return;var dt=Math.min(.1,(ts-PU.ts)/1000),c=$("puc"),r=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;PU.ts=ts;if(!w||!h)return;
+ if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}var n=Math.ceil(w*2);if(PU.w!==n){PU.w=n;PU.y=[];PU.x=0}
+ if(!PU.to)PU.bpm=0;else PU.bpm=PU.bpm?PU.bpm+(PU.to-PU.bpm)*Math.min(1,dt*.9):PU.to;
+ var b=PU.bpm,per=b?60/b:1,e=Math.max(1,per/.66>1?1:.66/per),st=62*2*dt,x0=PU.x,m=Math.max(1,Math.ceil(st));
+ for(var i=0;i<m;i++){if(b)PU.ph=(PU.ph+dt/m/per)%1;PU.x=(PU.x+st/m)%n;PU.y[Math.floor(PU.x)]=b?puOnda(PU.ph*per*e):0}
+ var g=c.getContext("2d"),Y=function(v){return h*.76-v*h*.7};g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.lineWidth=1.8;g.lineCap="butt";g.lineJoin="round";
+ var H=Math.floor(PU.x),q=6,col=b?"255,217,102":"120,120,120";for(var a=0;a<n-14;a+=q){g.beginPath();var ok=false;for(var k=0;k<=q;k++){var p=H-a-k,u=p<0?p+n:p;if(p<0&&k&&p+1===0)break;if(PU.y[u]===undefined)break;if(!ok){g.moveTo(u/2,Y(PU.y[u]));ok=true}else g.lineTo(u/2,Y(PU.y[u]))}var f=1-a/(n-14);g.strokeStyle="rgba("+col+","+(f*f).toFixed(3)+")";g.stroke()}
+ g.fillStyle=b?"#fff":"#777";g.beginPath();g.arc(Math.min(w-3,Math.max(3,H/2)),Y(PU.y[H]||0),3,0,7);g.fill();
+ if(ts-PU.tx>400){PU.tx=ts;var z=Math.round(b);$("puv").textContent=b?z:"--";$("pul").textContent=b?puNom(z):PU.on||puT&&Date.now()-PU.t0>15000?"sem conexão":"medindo"}}
+PU.t0=Date.now();requestAnimationFrame(puls);setTimeout(puLoad,1500);setInterval(puLoad,5000);document.addEventListener("visibilitychange",puLoad);
+$("pu").onclick=function(){toast("Mostra se o mercado está calmo ou agitado agora: quanto o Bitcoin mexeu na última hora, comparado com o normal dele.")};
 who();tick();avatar();setInterval(tick,20000);
 /* v65: oba-tri={s:inicio dos 7 dias,n:quantas vezes o aviso ja apareceu}. O aviso aparece nas 2 primeiras aberturas; depois de 7 dias, a tela de assinar aparece em toda abertura.
    Ainda nao cobra nem trava: a assinatura entra na versao da loja, dentro de triPay(). */
