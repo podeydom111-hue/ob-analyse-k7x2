@@ -464,7 +464,7 @@ body{background:#2c2c2c}
     <div id="wrows"></div>
   </div>
   <button class="go" id="go" type="button">Navegar &rarr;</button>
-  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 69</span></div>
+  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 70</span></div>
 </div>
 <section class="pn" id="alv"><div class="seg" id="seg"><button type="button" data-t="al">Alarme</button><button type="button" class="on" data-t="pf">Portfólio</button></div><div id="tal" class="tab" hidden><div class="pfs" id="alsum"></div><div class="pfl" id="all"></div></div><div id="tpf" class="tab"><div class="pfv" id="dpv">$ 0,00</div><div class="pfs" id="dps"></div><div class="pfl" id="dpl"></div></div></section>
 </div>
@@ -525,7 +525,7 @@ function mhGet(c){var h=MH[c.k];if(h&&h[2]&&h[2].length){c.ht=h[0];c.lu=h[1];c.s
  (MK.s||[]).forEach(function(x){var c=byKey[x[0]];if(c&&x[1]>0){c.p=x[1];c.d=x[2];c.t=x[3];c.ok=true}});STK.forEach(function(c){mhGet(c)});
  BASE.forEach(function(b){var k="cmc:"+b[0];if(!byKey[k]&&(EXTRA.indexOf(b[0])>=0||S.favs.indexOf(k)>=0))CAT.push(mkCoin(b[0],b[1],b[2],b[3]))})})();
 function status(){if(!vH.hidden)wallet();
- $("nt").textContent="versão 69"}
+ $("nt").textContent="versão 70"}
 /* v63: grafico das ultimas 2 horas, so com precos reais. c.sp = [[minuto, preco], ...]; minuto sem negocio repete o ultimo preco. */
 function ser(c){var p=c.sp;if(!p||p.length<2||!c.ok)return [];var T=Math.floor((c.t||c.lu||Date.now())/60000),a=Math.max(T-120,p[0][0]);if(T-a<2)return [];
  var o=[],i=0,v=p[0][1],n=Math.min(60,T-a);for(var k=0;k<=n;k++){var m=a+(T-a)*k/n;while(i<p.length&&p[i][0]<=m){v=p[i][1];i++}o.push(v)}o[o.length-1]=c.p;return o}
@@ -727,7 +727,7 @@ function fs(on){var m=$("main");m.classList.toggle("fs",on);rotChk();$("fsb").se
  try{if(appFull||standApp){var so=screen.orientation;if(so&&so.lock)so.lock(on?"landscape":"portrait").catch(function(){})}else if(on){var e=document.documentElement,pr=e.requestFullscreen?e.requestFullscreen():null;if(pr&&pr.then)pr.then(function(){return screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape")}).catch(function(){});else if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){})}else{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();if(document.fullscreenElement)document.exitFullscreen().catch(function(){})}}catch(x){}
  setTimeout(draw,60)}
 $("fsb").onclick=function(){fs(!$("main").classList.contains("fs"))};
-document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&$("main").classList.contains("fs")){fs(false)}});
+document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&!inst&&$("main").classList.contains("fs")){fs(false)}});
 
 var vH=$("vHome"),vC=$("vChart");
 function show(v){vH.hidden=v!=="home";vC.hidden=v!=="chart";$("vSetup").hidden=v!=="setup";if(v==="chart"){wallet();drawCoins();sideWho();setPane("side")}else if(v==="home"){wallet();tri(6000)}}
@@ -789,7 +789,19 @@ function phys(ts){requestAnimationFrame(phys);var el=$("wp2");if(!BL.length||!el
 requestAnimationFrame(phys);
 /* v51: app instalado cobre a tela toda (barra de cima e de baixo) */
 var standApp=window.self===window.top&&window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: minimal-ui)").matches);
-if(standApp){document.addEventListener("pointerup",function(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){var p=document.documentElement.requestFullscreen({navigationUI:"hide"});if(p&&p.catch)p.catch(function(){})}}catch(x){}},true)}
+/* v70: quando a pessoa vai nos apps abertos e volta, o Chrome devolve a barra de cima. No primeiro toque o app pede a tela inteira de novo.
+   O botao voltar do celular sai da tela cheia antes de chegar aqui; entao essa saida tambem fecha o que estiver aberto. No APK quem cuida disso e o proprio app. */
+var inst=(appFull||standApp)&&!!document.documentElement.requestFullscreen&&!/; wv\)/.test(navigator.userAgent);
+if(inst)(function(){var E=document.documentElement,pedi=-1e9,alta={},troca=0,fora=-1e9;
+function lado(){return window.innerWidth>window.innerHeight?"d":"p"}
+function mede(){if(document.fullscreenElement&&document.hasFocus()){var k=lado();alta[k]=Math.max(alta[k]||0,window.innerHeight)}}
+function pede1(){try{var p=E.requestFullscreen({navigationUI:"hide"});if(p&&p.then)p.then(function(){troca=0;setTimeout(mede,600)},function(){troca=0})}catch(e){troca=0}}
+function campo(e){return e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName||"")}
+function cheia(e){var n=performance.now(),a=alta[lado()];if(n-pedi<900||campo(document.activeElement)||campo(e.target))return;
+ if(!document.fullscreenElement){pedi=n;pede1()}else if(a&&window.innerHeight<a-12){pedi=n;troca=1;document.exitFullscreen().then(pede1,function(){troca=0})}}
+["pointerup","click"].forEach(function(t){window.addEventListener(t,cheia,true)});
+window.addEventListener("blur",function(){fora=performance.now()});
+document.addEventListener("fullscreenchange",function(){if(document.fullscreenElement||troca)return;setTimeout(function(){if(document.fullscreenElement||document.hidden||!document.hasFocus()||performance.now()-fora<900)return;if(history.state&&history.state.o)history.back()},140)})})();
 var la=null;
 window.addEventListener("devicemotion",function(e){if(tch||performance.now()-ltch<900)return;var g=e.accelerationIncludingGravity,a=e.acceleration,ax,ay;
  if(a&&a.x!=null&&a.y!=null){ax=a.x;ay=a.y}else if(g&&g.x!=null){if(la){ax=g.x-la.x;ay=g.y-la.y}else{ax=0;ay=0}la={x:g.x,y:g.y}}else return;
