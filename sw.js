@@ -1,4 +1,4 @@
-var C="oba-v54";
+var C="oba-v57";
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(["./","index.html","icon-192.png","icon-512.png","manifest.webmanifest"].map(function(u){return new Request(u,{cache:"reload"})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C&&x.indexOf("oba-")===0}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 /* internet primeiro; se demorar mais de 2,5 s ou falhar, abre a copia salva e guarda a nova para a proxima vez */
