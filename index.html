@@ -327,6 +327,11 @@ body{background:#2c2c2c}
 }
 .home .hpg>.snp{position:absolute;top:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
 .home .hpg>.pn,.home .hpg>#alv{scroll-snap-align:none!important}
+/* v52: o cinza vai ate a borda de cima (area da camera) e de baixo, e circula a janela que encolhe */
+.home{margin-top:calc(-12px - env(safe-area-inset-top,0px));margin-bottom:calc(-24px - env(safe-area-inset-bottom,0px));min-height:100dvh;background:#4a4a4a}
+.home .hpg>#hp1{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.home .hpg>#alv{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.home .hpg>#hp1::before{box-shadow:0 10px 30px rgba(0,0,0,.22)}
 </style>
 <div id="splash"><div id="sg"><svg id="slogo" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><rect x="2.5" y="2.5" width="75" height="75" rx="17" fill="#2e2e2e" stroke="#c8c8c8" stroke-width="1.5"/><g><path d="M23.4 31v21M23.4 31" stroke="#a8a8a8" stroke-width="1.5"/><rect x="19" y="39" width="8.75" height="18.75" rx="1.3" fill="#a8a8a8"/><line x1="23.4" y1="31" x2="23.4" y2="65" stroke="#a8a8a8" stroke-width="1.5"/><line x1="40" y1="20" x2="40" y2="66" stroke="#ffd966" stroke-width="1.5"/><rect x="35.6" y="28" width="8.75" height="23.4" rx="1.3" fill="#ffd966"/><line x1="56.6" y1="28" x2="56.6" y2="70" stroke="#a8a8a8" stroke-width="1.5"/><rect x="52.2" y="36" width="8.75" height="26.5" rx="1.3" fill="#a8a8a8"/></g></svg><div id="wc2"><span id="wt2">Orphan Block Analyse</span></div></div></div>
 <div class="wrap view" id="vSetup" hidden>
@@ -360,7 +365,7 @@ body{background:#2c2c2c}
     <span class="note" id="wmsg"></span><div id="wrows"></div>
   </div>
   <button class="go" id="go" type="button">Navegar &rarr;</button>
-  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 51</span></div>
+  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 52</span></div>
 </div>
 <section class="pn" id="alv"><div class="seg" id="seg"><button type="button" data-t="al">Alarme</button><button type="button" class="on" data-t="pf">Portfólio</button></div><div id="tal" class="tab" hidden><div class="pfs" id="alsum"></div><div class="pfl" id="all"></div></div><div id="tpf" class="tab"><div class="pfv" id="dpv">$ 0,00</div><div class="pfs" id="dps"></div><div class="pfl" id="dpl"></div></div></section>
 </div>
@@ -411,7 +416,7 @@ function sample(coin,tf){var r=seed(coin+tf),p=(byKey[coin]||{b:10}).b,v=0.012,o
  for(var i=0;i<120;i++){var o=p,c=o*(1+(r()-0.5)*v*2),h=Math.max(o,c)*(1+r()*v*0.5),l=Math.min(o,c)*(1-r()*v*0.5);out.push({t:t+i*tf,o:o,h:h,l:l,c:c});p=c}return out}
 CAT.forEach(function(a){var k=sample(a.k,3600);a.p=k[k.length-1].c;a.d=(a.p/k[k.length-25].c-1)*100;a.sp=k.slice(-24).map(function(x){return x.c})});
 function status(){if(!vH.hidden)wallet();
- $("nt").textContent="versão 51"}
+ $("nt").textContent="versão 52"}
 function spark(c){var NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("width","56");s.setAttribute("height","22");s.setAttribute("class","spk");var v=c.sp||[];if(v.length>1){var lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),r=hi-lo||1,pts=v.map(function(y,i){return (i/(v.length-1)*54+1).toFixed(1)+","+(20-(y-lo)/r*18).toFixed(1)}).join(" "),pl=document.createElementNS(NS,"polyline");pl.setAttribute("points",pts);pl.setAttribute("fill","none");pl.setAttribute("stroke-width","1.4");pl.setAttribute("stroke",v[v.length-1]>=v[0]?"#cdbb8c":css("--down"));s.appendChild(pl)}return s}
 
 var dj=false,rdOn=false;
