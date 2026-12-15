@@ -360,7 +360,7 @@ body{background:#2c2c2c}
     <span class="note" id="wmsg"></span><div id="wrows"></div>
   </div>
   <button class="go" id="go" type="button">Navegar &rarr;</button>
-  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 49</span></div>
+  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 50</span></div>
 </div>
 <section class="pn" id="alv"><div class="seg" id="seg"><button type="button" data-t="al">Alarme</button><button type="button" class="on" data-t="pf">Portfólio</button></div><div id="tal" class="tab" hidden><div class="pfs" id="alsum"></div><div class="pfl" id="all"></div></div><div id="tpf" class="tab"><div class="pfv" id="dpv">$ 0,00</div><div class="pfs" id="dps"></div><div class="pfl" id="dpl"></div></div></section>
 </div>
@@ -411,7 +411,7 @@ function sample(coin,tf){var r=seed(coin+tf),p=(byKey[coin]||{b:10}).b,v=0.012,o
  for(var i=0;i<120;i++){var o=p,c=o*(1+(r()-0.5)*v*2),h=Math.max(o,c)*(1+r()*v*0.5),l=Math.min(o,c)*(1-r()*v*0.5);out.push({t:t+i*tf,o:o,h:h,l:l,c:c});p=c}return out}
 CAT.forEach(function(a){var k=sample(a.k,3600);a.p=k[k.length-1].c;a.d=(a.p/k[k.length-25].c-1)*100;a.sp=k.slice(-24).map(function(x){return x.c})});
 function status(){if(!vH.hidden)wallet();
- $("nt").textContent="versão 49"}
+ $("nt").textContent="versão 50"}
 function spark(c){var NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("width","56");s.setAttribute("height","22");s.setAttribute("class","spk");var v=c.sp||[];if(v.length>1){var lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),r=hi-lo||1,pts=v.map(function(y,i){return (i/(v.length-1)*54+1).toFixed(1)+","+(20-(y-lo)/r*18).toFixed(1)}).join(" "),pl=document.createElementNS(NS,"polyline");pl.setAttribute("points",pts);pl.setAttribute("fill","none");pl.setAttribute("stroke-width","1.4");pl.setAttribute("stroke",v[v.length-1]>=v[0]?"#cdbb8c":css("--down"));s.appendChild(pl)}return s}
 
 var dj=false,rdOn=false;
@@ -617,6 +617,9 @@ function phys(ts){requestAnimationFrame(phys);var el=$("wp2");if(!BL.length||!el
    if(b.y<b.r){b.y=b.r;if(!b.drag)b.vy=Math.abs(b.vy)*.85}else if(b.y>H-b.r){b.y=H-b.r;if(!b.drag)b.vy=-Math.abs(b.vy)*.85}}}
  for(i=0;i<n;i++){b=BL[i];b.el.style.transform="translate3d("+(b.x-b.r).toFixed(1)+"px,"+(b.y-b.r).toFixed(1)+"px,0)"}}
 requestAnimationFrame(phys);
+/* v50: app instalado cobre a tela toda (barra de cima e de baixo) */
+var standApp=window.self===window.top&&window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: minimal-ui)").matches);
+if(standApp){document.addEventListener("pointerup",function(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){var p=document.documentElement.requestFullscreen({navigationUI:"hide"});if(p&&p.catch)p.catch(function(){})}}catch(x){}},true)}
 var la=null;
 window.addEventListener("devicemotion",function(e){if(tch||performance.now()-ltch<900)return;var g=e.accelerationIncludingGravity,a=e.acceleration,ax,ay;
  if(a&&a.x!=null&&a.y!=null){ax=a.x;ay=a.y}else if(g&&g.x!=null){if(la){ax=g.x-la.x;ay=g.y-la.y}else{ax=0;ay=0}la={x:g.x,y:g.y}}else return;
