@@ -331,12 +331,14 @@ body{background:#2c2c2c}
 .home{margin-top:calc(-12px - env(safe-area-inset-top,0px));margin-bottom:calc(-24px - env(safe-area-inset-bottom,0px));min-height:100dvh;background:#2c2c2c}
 .home .hpg>#hp1{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .home .hpg>#alv{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+/* v54: tudo alinhado na mesma margem, mais para dentro */
+.home .hpg>#hp1{padding-left:28px;padding-right:28px}
 /* v53: indices de mercado na tela inicial */
 .ix{margin-top:auto;display:flex;flex-direction:column;gap:13px;margin-bottom:6px}
-.home .pn>.wal{height:236px}
-#fg{width:138px;margin-left:2px;align-self:flex-start;position:relative}
+.home .pn>.wal{height:clamp(236px,calc(236px + (100dvh - 780px)*.7),310px)}
+#fg{width:138px;margin-left:-4px;align-self:flex-start;position:relative}
 #fg svg{display:block;width:100%;height:auto;overflow:visible}
-#fg .tt{font-size:13px;color:var(--mut);margin:0 0 6px;white-space:nowrap}
+#fg .tt{padding-left:4px;font-size:13px;color:var(--mut);margin:0 0 6px;white-space:nowrap}
 #fg .md{position:absolute;left:0;right:0;bottom:11px;text-align:center;pointer-events:none}
 #fgv{display:block;font-size:31px;font-weight:600;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 #fgl{display:block;font-size:11px;color:var(--mut);margin-top:4px}
@@ -386,7 +388,7 @@ body{background:#2c2c2c}
     <span class="note" id="wmsg"></span><div id="wrows"></div>
   </div>
   <button class="go" id="go" type="button">Navegar &rarr;</button>
-  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 53</span></div>
+  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 54</span></div>
 </div>
 <section class="pn" id="alv"><div class="seg" id="seg"><button type="button" data-t="al">Alarme</button><button type="button" class="on" data-t="pf">Portfólio</button></div><div id="tal" class="tab" hidden><div class="pfs" id="alsum"></div><div class="pfl" id="all"></div></div><div id="tpf" class="tab"><div class="pfv" id="dpv">$ 0,00</div><div class="pfs" id="dps"></div><div class="pfl" id="dpl"></div></div></section>
 </div>
@@ -437,7 +439,7 @@ function sample(coin,tf){var r=seed(coin+tf),p=(byKey[coin]||{b:10}).b,v=0.012,o
  for(var i=0;i<120;i++){var o=p,c=o*(1+(r()-0.5)*v*2),h=Math.max(o,c)*(1+r()*v*0.5),l=Math.min(o,c)*(1-r()*v*0.5);out.push({t:t+i*tf,o:o,h:h,l:l,c:c});p=c}return out}
 CAT.forEach(function(a){var k=sample(a.k,3600);a.p=k[k.length-1].c;a.d=(a.p/k[k.length-25].c-1)*100;a.sp=k.slice(-24).map(function(x){return x.c})});
 function status(){if(!vH.hidden)wallet();
- $("nt").textContent="versão 53"}
+ $("nt").textContent="versão 54"}
 function spark(c){var NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("width","56");s.setAttribute("height","22");s.setAttribute("class","spk");var v=c.sp||[];if(v.length>1){var lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),r=hi-lo||1,pts=v.map(function(y,i){return (i/(v.length-1)*54+1).toFixed(1)+","+(20-(y-lo)/r*18).toFixed(1)}).join(" "),pl=document.createElementNS(NS,"polyline");pl.setAttribute("points",pts);pl.setAttribute("fill","none");pl.setAttribute("stroke-width","1.4");pl.setAttribute("stroke",v[v.length-1]>=v[0]?"#cdbb8c":css("--down"));s.appendChild(pl)}return s}
 
 var dj=false,rdOn=false;
