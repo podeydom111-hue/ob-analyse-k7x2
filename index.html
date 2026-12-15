@@ -449,7 +449,7 @@ body{background:#2c2c2c}
     <div id="wrows"></div>
   </div>
   <button class="go" id="go" type="button">Navegar &rarr;</button>
-  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 66</span></div>
+  <div class="note hlab"><span class="hd2"><i class="on"></i><i></i></span><span>BETA · versão 67</span></div>
 </div>
 <section class="pn" id="alv"><div class="seg" id="seg"><button type="button" data-t="al">Alarme</button><button type="button" class="on" data-t="pf">Portfólio</button></div><div id="tal" class="tab" hidden><div class="pfs" id="alsum"></div><div class="pfl" id="all"></div></div><div id="tpf" class="tab"><div class="pfv" id="dpv">$ 0,00</div><div class="pfs" id="dps"></div><div class="pfl" id="dpl"></div></div></section>
 </div>
@@ -510,7 +510,7 @@ function mhGet(c){var h=MH[c.k];if(h&&h[2]&&h[2].length){c.ht=h[0];c.lu=h[1];c.s
  (MK.s||[]).forEach(function(x){var c=byKey[x[0]];if(c&&x[1]>0){c.p=x[1];c.d=x[2];c.t=x[3];c.ok=true}});STK.forEach(function(c){mhGet(c)});
  BASE.forEach(function(b){var k="cmc:"+b[0];if(!byKey[k]&&(EXTRA.indexOf(b[0])>=0||S.favs.indexOf(k)>=0))CAT.push(mkCoin(b[0],b[1],b[2],b[3]))})})();
 function status(){if(!vH.hidden)wallet();
- $("nt").textContent="versão 66"}
+ $("nt").textContent="versão 67"}
 /* v63: grafico das ultimas 2 horas, so com precos reais. c.sp = [[minuto, preco], ...]; minuto sem negocio repete o ultimo preco. */
 function ser(c){var p=c.sp;if(!p||p.length<2||!c.ok)return [];var T=Math.floor((c.t||c.lu||Date.now())/60000),a=Math.max(T-120,p[0][0]);if(T-a<2)return [];
  var o=[],i=0,v=p[0][1],n=Math.min(60,T-a);for(var k=0;k<=n;k++){var m=a+(T-a)*k/n;while(i<p.length&&p[i][0]<=m){v=p[i][1];i++}o.push(v)}o[o.length-1]=c.p;return o}
@@ -649,6 +649,18 @@ S.ind=ls("oba-ind")||{e20:false,e50:false,bb:false};
 function inds(){var el=$("ind");el.textContent="";[["e20","EMA 20"],["e50","EMA 50"],["bb","BB"]].forEach(function(t){var b=document.createElement("button");b.type="button";b.className="tf"+(S.ind[t[0]]?" on":"");b.textContent=t[1];b.onclick=function(){S.ind[t[0]]=!S.ind[t[0]];ls("oba-ind",S.ind);inds();draw()};el.appendChild(b)})}
 inds();
 S.al=ls("oba-al2")||[];
+/* v67: no APK novo, o proprio Android confere os alertas com o app fechado. A tela manda a lista por /avisos e pergunta em /avisos/conferir o que ja bateu. */
+var AVN=location.hostname==="appassets.androidplatform.net",avT=0,avP=false;
+function avId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function alSave(p){S.al.forEach(function(a){if(!a.i)a.i=avId()});ls("oba-al2",S.al);avSync(p)}
+function avSrc(c,a){var s=[],i=c.st?CI[c.sym]:c.id;if(!c.st&&!c.b&&c.nog===false)a.g=1;
+ if(c.b)s.push(["b",c.b]);else if(c.st){if(c.src==="m"||c.src==="g")s.push([c.src,c.pr]);s.push(["t",c.src==="t"?c.pr:"R"+c.sym+"USDT"])}else if(a.g)s.push(["g",c.sym.toUpperCase()+"_USDT"]);
+ if(i)s.push(["c",String(i)]);return s}
+function avSync(p){if(!AVN)return;avP=avP||!!p;clearTimeout(avT);avT=setTimeout(function(){var L=S.al.filter(function(a){return !a.t&&byKey[a.k]}).map(function(a){var c=byKey[a.k];return {i:a.i,p:a.p,u:a.up?1:0,w:c.b&&!c.st?1:0,m:(c.nm||c.n)+(a.up?" subiu a $ ":" caiu a $ ")+fmt(a.p),s:avSrc(c,a)}}),q=avP&&L.length;avP=false;if(q)ls("oba-avp",1);
+ fetch("/avisos?p="+(q?1:0)+"&d="+encodeURIComponent(JSON.stringify(L))).catch(function(){})},400)}
+function avChk(){if(!AVN)return;fetch("/avisos/conferir",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var n=0;S.al.forEach(function(a){var t=a.i&&j.f[a.i];if(t&&!a.t){a.t=t;n++;toast("Alerta: "+(byKey[a.k].nm||byKey[a.k].n)+(a.up?" subiu a ":" caiu a ")+fmt(a.p))}});if(n){ls("oba-al2",S.al);alv();draw()}avSync()}).catch(function(){})}
+window.avNao=function(){var t="Para avisar com o app fechado, ative as notificações do Analyse nas configurações do celular.";if(!$("aed").hidden)$("amsg").textContent=t;else toast(t)};
+if(AVN){setTimeout(function(){if(S.al.some(function(a){return !a.t}))alSave(!ls("oba-avp"));avChk()},2500);document.addEventListener("visibilitychange",function(){if(!document.hidden)avChk()})}
 function alv(){var el=$("all"),act=0,dn=0;el.textContent="";
  var L=S.al.map(function(a,i){return{a:a,i:i}}).filter(function(o){return byKey[o.a.k]});
  L.forEach(function(o){if(o.a.t)dn++;else act++});
@@ -658,15 +670,15 @@ function alv(){var el=$("all"),act=0,dn=0;el.textContent="";
   var i=document.createElement("div");i.className="fi";var ic=icOf(c);if(ic){var im=document.createElement("img");im.src=ic;im.alt="";im.style.cssText="width:100%;height:100%;border-radius:50%;object-fit:cover";i.style.overflow="hidden";i.appendChild(im)}else i.textContent=c.n[0];
   var m=document.createElement("div");m.className="fn";var b=document.createElement("b");b.textContent=c.n;var sm=document.createElement("small");sm.textContent=a.t?"disparou em "+new Date(a.t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):(a.up?"subir a ":"cair a ")+fmt(a.p);m.appendChild(b);m.appendChild(sm);
   var p2=document.createElement("div");p2.className="fp";p2.textContent=a.t?"✓":c.ok?fmt(c.p):"--";var s2=document.createElement("small");var dist=(a.p/c.p-1)*100;s2.textContent=a.t||!c.ok?"":(dist>=0?"+":"-")+Math.abs(dist).toFixed(2).replace(".",",")+"%";p2.appendChild(s2);
-  var x=document.createElement("button");x.type="button";x.className="alx";x.textContent="✕";x.setAttribute("aria-label","Apagar alerta");x.onclick=function(ev){ev.stopPropagation();S.al.splice(o.i,1);ls("oba-al2",S.al);alv();draw()};
+  var x=document.createElement("button");x.type="button";x.className="alx";x.textContent="✕";x.setAttribute("aria-label","Apagar alerta");x.onclick=function(ev){ev.stopPropagation();S.al.splice(o.i,1);alSave();alv();draw()};
   r.appendChild(i);r.appendChild(m);r.appendChild(p2);r.appendChild(x);r.onclick=function(){S.coin=a.k;S.sel=-1;S.pend=null;show("chart");refresh();setPane("chart")};el.appendChild(r)})}
 function toast(t){var e=$("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},6000)}
 function chkAl(){var hit=false;S.al.forEach(function(a){var c=byKey[a.k];if(a.t||!c||!c.ok||!mkFresh(c))return;if(a.up?c.p>=a.p:c.p<=a.p){a.t=Date.now();hit=true;var m="Alerta: "+c.n+" "+(a.up?"subiu a ":"caiu a ")+fmt(a.p);toast(m);try{if(window.Notification&&Notification.permission==="granted")new Notification("Orphan Block",{body:m})}catch(e){}}});
- if(hit){ls("oba-al2",S.al);alv();draw()}}
+ if(hit){alSave();alv();draw()}}
 function alr(){alv();var el=$("arows"),c=byKey[S.coin],last=c.p;$("atitle").textContent="Avisos de "+c.n;$("anow").textContent="preço agora "+(c.ok?fmt(last):"--");el.textContent="";
  var mine=S.al.map(function(a,i){return {a:a,i:i}}).filter(function(o){return o.a.k===S.coin});
  if(!mine.length){var e=document.createElement("span");e.className="note";e.textContent="Nenhum alarme nesta moeda.";el.appendChild(e)}
- mine.forEach(function(o){var r=document.createElement("div");r.className="row";r.style.cssText="justify-content:space-between;align-items:center;font-size:13px;padding:4px 0";var s=document.createElement("span");s.textContent=(o.a.t?"✓ ":o.a.up?"▲ ":"▼ ")+fmt(o.a.p);var b=document.createElement("button");b.type="button";b.className="sm";b.textContent="Apagar";b.onclick=function(){S.al.splice(o.i,1);ls("oba-al2",S.al);alr();draw()};r.appendChild(s);r.appendChild(b);el.appendChild(r)})}
+ mine.forEach(function(o){var r=document.createElement("div");r.className="row";r.style.cssText="justify-content:space-between;align-items:center;font-size:13px;padding:4px 0";var s=document.createElement("span");s.textContent=(o.a.t?"✓ ":o.a.up?"▲ ":"▼ ")+fmt(o.a.p);var b=document.createElement("button");b.type="button";b.className="sm";b.textContent="Apagar";b.onclick=function(){S.al.splice(o.i,1);alSave();alr();draw()};r.appendChild(s);r.appendChild(b);el.appendChild(r)})}
 function aopen(){var sl=$("asel");sl.textContent="";ALL().forEach(function(c){var o=document.createElement("option");o.value=c.k;o.textContent=c.n;sl.appendChild(o)});sl.value=S.coin;$("amsg").textContent="";$("aed").hidden=false;alr();try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
 $("asel").onchange=function(){S.coin=this.value;S.sel=-1;S.pend=null;refresh();alr()};
 var dtab="al";
@@ -674,7 +686,7 @@ function dset(t){dtab=t;[].forEach.call($("seg").children,function(b){b.classNam
 [].forEach.call($("seg").children,function(b){b.onclick=function(){dset(b.getAttribute("data-t"))}});
 $("bell").onclick=aopen;$("abtn").onclick=aopen;
 $("aclose").onclick=function(){$("aed").hidden=true};
-$("aadd").onclick=function(){var v=num($("ap").value);if(!(v>0)){$("amsg").textContent="Digite um preço.";return}if(!byKey[S.coin].ok){$("amsg").textContent="Espere o preço carregar.";return}var last=byKey[S.coin].p;S.al.push({k:S.coin,p:v,up:v>=last});ls("oba-al2",S.al);$("ap").value="";$("amsg").textContent="";alr();draw()};
+$("aadd").onclick=function(){var v=num($("ap").value);if(!(v>0)){$("amsg").textContent="Digite um preço.";return}if(!byKey[S.coin].ok){$("amsg").textContent="Espere o preço carregar.";return}var last=byKey[S.coin].p;S.al.push({k:S.coin,p:v,up:v>=last});alSave(true);$("ap").value="";$("amsg").textContent="";alr();draw()};
 S.tool="cur";S.pend=null;S.dr=ls("oba-dr")||{};
 function addDr(d){(S.dr[S.coin]=S.dr[S.coin]||[]).push(d);ls("oba-dr",S.dr)}
 var HINT={cur:"Cursor: toque no gráfico para ver a vela.",seg:"Segmento: toque em dois pontos.",ray:"Raio: toque em dois pontos para definir a direção.",line:"Linha estendida: toque em dois pontos.",h:"Horizontal: toque no preço desejado.",marker:"Marcador de preço: toque no preço.",rect:"Zona: toque em dois cantos opostos.",fib:"Fibonacci: toque no início e no fim do movimento.",long:"Long: toque na entrada. Alvo +3% e stop −1,5%.",short:"Short: toque na entrada. Alvo −3% e stop +1,5%."};
